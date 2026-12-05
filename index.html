@@ -1,36 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <title>Ultra MCQ Quiz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <title>Quizly - Test Your Knowledge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
 
-    <div id="sparkle-container"></div> <!-- JS sparkles -->
-    <div class="quiz-container">
-        
-        <div id="score">✔ 0</div>
-        <h1>⚡ MCQ QUIZ</h1>
+    <main class="app-shell">
+        <header class="app-header">
+            <a class="brand" href="#" aria-label="Quizly home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 2 14.9 8.1 21.5 9l-4.8 4.6 1.1 6.6-5.8-3.1-5.8 3.1 1.1-6.6L2.5 9l6.6-.9L12 2Z"/></svg>
+                </span>
+                <span>Quizly</span>
+            </a>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme">
+                    <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg>
+                </button>
+                <div class="timer" id="timer" aria-label="Time remaining">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v4l3 2"/></svg>
+                    <span id="timerText">15</span>
+                </div>
+            </div>
+        </header>
 
-        <div id="question">Question</div>
+        <section class="start-card" id="startCard">
+            <div class="start-copy">
+                <span class="start-badge">Web Development Challenge</span>
+                <h1>How sharp are your coding skills?</h1>
+                <p>Choose a level and take a 10-question challenge. Every round is randomized.</p>
+            </div>
 
-        <div class="options">
-            <button class="option" onclick="checkAnswer(0)"></button>
-            <button class="option" onclick="checkAnswer(1)"></button>
-            <button class="option" onclick="checkAnswer(2)"></button>
-            <button class="option" onclick="checkAnswer(3)"></button>
-        </div>
+            <div class="level-panel">
+                <div class="level-heading">
+                    <span>Select difficulty</span>
+                    <span class="question-count"><b>10</b> questions</span>
+                </div>
 
-        <button id="nextBtn" onclick="nextQuestion()">Next</button>
+                <div class="level-grid" id="levelGrid">
+                    <button class="level-card" type="button" data-level="Easy">
+                        <span class="level-icon easy-icon" aria-hidden="true">E</span>
+                        <span class="level-info">
+                            <strong>Easy</strong>
+                            <small>Build your confidence</small>
+                        </span>
+                        <span class="level-arrow" aria-hidden="true">›</span>
+                    </button>
+                    <button class="level-card" type="button" data-level="Medium">
+                        <span class="level-icon medium-icon" aria-hidden="true">M</span>
+                        <span class="level-info">
+                            <strong>Medium</strong>
+                            <small>Test your knowledge</small>
+                        </span>
+                        <span class="level-arrow" aria-hidden="true">›</span>
+                    </button>
+                    <button class="level-card" type="button" data-level="Hard">
+                        <span class="level-icon hard-icon" aria-hidden="true">H</span>
+                        <span class="level-info">
+                            <strong>Hard</strong>
+                            <small>Push your limits</small>
+                        </span>
+                        <span class="level-arrow" aria-hidden="true">›</span>
+                    </button>
+                </div>
+            </div>
 
-        <div id="status"></div>
-    </div>
+            <button class="start-button" id="startBtn" type="button" disabled>
+                Select a level to continue
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+        </section>
+
+        <section class="quiz-card" id="quizCard" aria-live="polite" hidden>
+            <div class="quiz-progress">
+                <div class="progress-meta">
+                    <span id="categoryLabel">Web Development</span>
+                    <span><strong id="questionNumber">1</strong> / <span id="questionTotal">10</span></span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="quiz-content" id="quizContent">
+                <span class="eyebrow" id="difficultyLabel">Medium</span>
+                <h1 id="question">Loading question...</h1>
+                <div class="options" id="options" role="group" aria-label="Answer choices"></div>
+            </div>
+
+            <footer class="quiz-footer">
+                <button class="quit-button" id="quitBtn" type="button">Quit quiz</button>
+                <button class="next-button" id="nextBtn" type="button" disabled>
+                    <span>Next question</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </footer>
+        </section>
+
+        <section class="result-card" id="resultCard" hidden>
+            <div class="result-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3 14.9 9.1 21.5 10l-4.8 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.5 10l6.6-.9L12 3Z"/></svg>
+            </div>
+            <span class="eyebrow">Quiz complete</span>
+            <h1 id="resultTitle">Great work!</h1>
+            <p id="resultMessage">You completed the challenge.</p>
+            <div class="result-score">
+                <strong id="finalScore">0</strong>
+                <span>/ <span id="finalTotal">10</span></span>
+            </div>
+            <div class="result-stats">
+                <div>
+                    <span>Accuracy</span>
+                    <strong id="accuracyStat">0%</strong>
+                </div>
+                <div>
+                    <span>Time played</span>
+                    <strong id="timeStat">0:00</strong>
+                </div>
+            </div>
+            <button class="restart-button" id="restartBtn" type="button">
+                Play again
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+            </button>
+        </section>
+    </main>
 
     <script src="script.js"></script>
-    <script src="sparkle.js"></script> <!-- JS sparkles -->
 </body>
-
 </html>

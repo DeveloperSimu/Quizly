@@ -1,149 +1,269 @@
-/* ================================
-   Question Bank
-================================ */
-const questionPool = [
-    { q: "HTML stands for?", options: ["Hyper Text Markup Language", "High Text Machine", "Hyper Tool ML", "None"], correct: 0 },
-    { q: "CSS is used for?", options: ["Logic", "Styling", "Database", "Hosting"], correct: 1 },
-    { q: "JS is?", options: ["Markup", "Styling", "Programming", "Framework"], correct: 2 },
-    { q: "Which is backend?", options: ["HTML", "CSS", "JavaScript", "Django"], correct: 3 },
-    { q: "Git is used for?", options: ["Design", "Version Control", "Hosting", "Database"], correct: 1 },
+const questionPool = {
+    Easy: [
+        ["What does HTML stand for?", ["Hyper Text Markup Language", "High Text Machine Language", "Hyperlink Text Markup Language", "Home Tool Markup Language"], 0],
+        ["Which CSS property controls text size?", ["text-style", "font-size", "text-size", "font-weight"], 1],
+        ["Which HTML element creates a link?", ["<link>", "<a>", "<href>", "<url>"], 1],
+        ["Which language is mainly used for database queries?", ["HTML", "SQL", "CSS", "JSON"], 1],
+        ["Which tag displays an image?", ["<image>", "<img>", "<pic>", "<src>"], 1],
+        ["Which HTML element is used for the main page content?", ["<section>", "<main>", "<article>", "<content>"], 1],
+        ["Which CSS property adds inner space?", ["margin", "padding", "gap", "border"], 1],
+        ["Which JavaScript keyword declares a variable?", ["var", "define", "static", "method"], 0],
+        ["Which Git command creates a repository?", ["git start", "git create", "git init", "git new"], 2],
+        ["Which HTTP status code means success?", ["100", "200", "400", "500"], 1],
+        ["Which CSS unit is relative to viewport width?", ["px", "em", "vw", "rem"], 2],
+        ["Which package manager is used by Node.js?", ["npm", "pip", "maven", "gradle"], 0]
+    ],
+    Medium: [
+        ["What does CSS stand for?", ["Creative Style Sheets", "Cascading Style Sheets", "Computer Style Sheets", "Colorful Style Syntax"], 1],
+        ["Which JavaScript method converts JSON text to an object?", ["JSON.parse()", "JSON.stringify()", "JSON.convert()", "JSON.object()"], 0],
+        ["Which HTTP method updates existing data?", ["GET", "POST", "PUT", "DELETE"], 2],
+        ["Which CSS layout is one-dimensional?", ["Float", "Flexbox", "Grid", "Position"], 1],
+        ["What is a JavaScript callback?", ["A function passed to another function", "A server response", "A CSS selector", "A database table"], 0],
+        ["What does DOM stand for?", ["Document Object Model", "Data Object Map", "Digital Object Method", "Document Oriented Module"], 0],
+        ["Which array method creates a transformed array?", ["forEach()", "map()", "push()", "filter()"], 1],
+        ["What is localStorage used for?", ["Server logs", "Persistent browser data", "CSS compilation", "Database queries"], 1],
+        ["Which JavaScript operator checks value and type?", ["=", "==", "!==", "==="], 3],
+        ["Which Git command uploads commits?", ["git pull", "git push", "git clone", "git fetch"], 1],
+        ["Which status code means not found?", ["200", "301", "404", "500"], 2],
+        ["What does an API provide?", ["A database engine", "Software communication interface", "A CSS framework", "A browser extension"], 1]
+    ],
+    Hard: [
+        ["What problem does CORS primarily address?", ["Cross-origin browser requests", "CSS rendering", "Database indexes", "Server caching"], 0],
+        ["Which header specifies the format of request data?", ["Content-Type", "Cache-Control", "Authorization", "Accept-Language"], 0],
+        ["What is the purpose of an event loop?", ["Execute asynchronous callbacks", "Store DOM nodes", "Compile CSS", "Encrypt network traffic"], 0],
+        ["Which status code means 304 in HTTP caching?", ["Not Modified", "Unauthorized", "Redirect", "Conflict"], 0],
+        ["What does the 'same-origin policy' prevent?", ["Unauthorized cross-origin access", "Browser caching", "CSS inheritance", "SQL injection"], 0],
+        ["Which method is used for prototype-based inheritance in modern JavaScript?", ["Object.create()", "Array.join()", "String.trim()", "Date.now()"], 0],
+        ["What is a closure in JavaScript?", ["A function with access to its lexical scope", "A closed database", "A private CSS rule", "A completed HTTP request"], 0],
+        ["What does debouncing reduce?", ["Repeated function executions", "Memory usage", "CSS bundle size", "DNS records"], 0],
+        ["Which strategy avoids blocking the main thread for expensive work?", ["Web Workers", "Inline CSS", "JSON.parse loop", "Synchronous fetch"], 0],
+        ["What is the time complexity of binary search?", ["O(log n)", "O(n)", "O(n log n)", "O(n squared)"], 0],
+        ["Which HTTP method is not typically considered cacheable by default?", ["POST", "GET", "HEAD", "OPTIONS"], 0],
+        ["What is a content delivery network primarily for?", ["Serving assets near users", "Running SQL migrations", "Compiling JavaScript", "Managing Git branches"], 0]
+    ]
+};
 
-    { q: "HTML tag for link?", options: ["<link>", "<a>", "<href>", "<url>"], correct: 1 },
-    { q: "CSS stands for?", options: ["Creative Style Sheets", "Cascading Style Sheets", "Computer Style Sheet", "Color Style Sheet"], correct: 1 },
-    { q: "JS file extension?", options: [".java", ".script", ".js", ".jsx"], correct: 2 },
-    { q: "Which is frontend?", options: ["Django", "Node", "HTML", "MongoDB"], correct: 2 },
-    { q: "Git command to upload code?", options: ["git pull", "git push", "git clone", "git init"], correct: 1 },
+const QUESTION_COUNT = 10;
+const LEVEL_TIME = { Easy: 20, Medium: 15, Hard: 10 };
+const LEVEL_POINTS = { Easy: 100, Medium: 150, Hard: 250 };
 
-    { q: "HTML tag for image?", options: ["<image>", "<img>", "<pic>", "<src>"], correct: 1 },
-    { q: "CSS property for text color?", options: ["font", "background", "color", "text-style"], correct: 2 },
-    { q: "JS keyword for variable?", options: ["int", "var", "define", "letit"], correct: 1 },
-    { q: "Which is database?", options: ["React", "MongoDB", "HTML", "CSS"], correct: 1 },
-    { q: "Git command to download repo?", options: ["git push", "git clone", "git init", "git add"], correct: 1 },
-
-    { q: "HTML tag for button?", options: ["<btn>", "<button>", "<click>", "<input>"], correct: 1 },
-    { q: "CSS for margin?", options: ["space", "gap", "margin", "padding"], correct: 2 },
-    { q: "JS function keyword?", options: ["method", "func", "function", "define"], correct: 2 },
-    { q: "Which is framework?", options: ["HTML", "CSS", "React", "Git"], correct: 2 },
-    { q: "Git command to save changes?", options: ["git save", "git commit", "git store", "git keep"], correct: 1 },
-
-    { q: "HTML tag for list?", options: ["<list>", "<ul>", "<li>", "<ol>"], correct: 1 },
-    { q: "CSS property for font size?", options: ["font-weight", "text-size", "font-size", "size"], correct: 2 },
-    { q: "JS loop?", options: ["repeat", "loop", "for", "each"], correct: 2 },
-    { q: "Backend language?", options: ["CSS", "HTML", "Python", "Bootstrap"], correct: 2 },
-    { q: "Git file ignore?", options: ["git.hide", "gitignore", ".gitignore", "ignore.git"], correct: 2 },
-
-    { q: "HTML tag for input?", options: ["<text>", "<input>", "<form>", "<type>"], correct: 1 },
-    { q: "CSS display flex?", options: ["block", "inline", "flex", "grid"], correct: 2 },
-    { q: "JS array?", options: ["{}", "()", "[]", "<>"], correct: 2 },
-    { q: "Which is backend framework?", options: ["React", "Vue", "Django", "CSS"], correct: 2 },
-    { q: "Git branch command?", options: ["git tree", "git branch", "git fork", "git split"], correct: 1 },
-
-    { q: "HTML tag for table?", options: ["<table>", "<tab>", "<tr>", "<td>"], correct: 0 },
-    { q: "CSS border property?", options: ["edge", "outline", "border", "line"], correct: 2 },
-    { q: "JS comparison operator?", options: ["=", "==", "!=", "==="], correct: 3 },
-    { q: "Which is package manager?", options: ["npm", "git", "html", "css"], correct: 0 },
-    { q: "Git init does?", options: ["Upload repo", "Create repo", "Delete repo", "Clone repo"], correct: 1 }
-];
-
-/* ================================
-   State Variables
-================================ */
+let selectedLevel = null;
 let questions = [];
 let currentIndex = 0;
 let score = 0;
+let points = 0;
+let timeLeft = 15;
+let timerId = null;
+let startTime = 0;
+let answered = false;
 
-/* ================================
-   DOM Elements (IMPORTANT)
-================================ */
+const startCard = document.getElementById("startCard");
+const quizCard = document.getElementById("quizCard");
+const resultCard = document.getElementById("resultCard");
+const levelCards = document.querySelectorAll(".level-card");
+const startBtn = document.getElementById("startBtn");
+const themeToggle = document.getElementById("themeToggle");
+const timerEl = document.getElementById("timer");
+const timerText = document.getElementById("timerText");
 const questionEl = document.getElementById("question");
-const optionButtons = document.querySelectorAll(".option");
+const optionsEl = document.getElementById("options");
 const nextBtn = document.getElementById("nextBtn");
-const statusEl = document.getElementById("status");
-const scoreEl = document.getElementById("score");
+const quitBtn = document.getElementById("quitBtn");
+const restartBtn = document.getElementById("restartBtn");
+const questionNumberEl = document.getElementById("questionNumber");
+const questionTotalEl = document.getElementById("questionTotal");
+const progressFill = document.getElementById("progressFill");
+const progressTrack = document.querySelector(".progress-track");
+const difficultyLabel = document.getElementById("difficultyLabel");
+const categoryLabel = document.getElementById("categoryLabel");
 
-/* ================================
-   Utility Functions
-================================ */
 function shuffleArray(array) {
-    return [...array].sort(() => Math.random() - 0.5);
+    const copy = [...array];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
 }
 
-function disableOptions() {
-    optionButtons.forEach(btn => btn.disabled = true);
+function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.body.classList.toggle("dark-mode", theme === "dark");
+    localStorage.setItem("quizly-theme", theme);
 }
 
-function resetOptions() {
-    optionButtons.forEach(btn => {
-        btn.disabled = false;
-        btn.style.background = "";
+const savedTheme = localStorage.getItem("quizly-theme");
+if (savedTheme) applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", () => {
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+});
+
+levelCards.forEach(card => {
+    card.addEventListener("click", () => {
+        levelCards.forEach(item => item.classList.remove("selected"));
+        card.classList.add("selected");
+        selectedLevel = card.dataset.level;
+        startBtn.disabled = false;
+        startBtn.innerHTML = `Start ${selectedLevel} quiz <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`;
     });
-}
+});
 
-/* ================================
-   Quiz Core
-================================ */
 function startQuiz() {
-    questions = shuffleArray(questionPool);
+    if (!selectedLevel) return;
+    questions = shuffleArray(questionPool[selectedLevel]).slice(0, QUESTION_COUNT).map(item => ({
+        q: item[0],
+        options: item[1],
+        correct: item[2],
+        difficulty: selectedLevel
+    }));
     currentIndex = 0;
     score = 0;
-    scoreEl.innerText = `✔ ${score}`;
-    statusEl.innerText = "";
-    document.querySelector(".options").style.display = "block";
+    points = 0;
+    startTime = Date.now();
+    startCard.hidden = true;
+    quizCard.hidden = false;
+    resultCard.hidden = true;
+    timerEl.hidden = false;
+    questionTotalEl.textContent = QUESTION_COUNT;
+    categoryLabel.textContent = `${selectedLevel} Web Development`;
     loadQuestion();
 }
 
 function loadQuestion() {
-    if (currentIndex >= questions.length) {
-        endQuiz();
-        return;
-    }
+    clearInterval(timerId);
+    answered = false;
+    timeLeft = LEVEL_TIME[selectedLevel];
+    updateTimer();
 
-    const currentQuestion = questions[currentIndex];
-    questionEl.innerText = currentQuestion.q;
-    statusEl.innerText = "";
-    resetOptions();
+    const question = questions[currentIndex];
+    questionEl.textContent = question.q;
+    difficultyLabel.textContent = question.difficulty;
+    questionNumberEl.textContent = currentIndex + 1;
 
-    optionButtons.forEach((btn, index) => {
-        btn.innerText = currentQuestion.options[index];
+    const progress = ((currentIndex + 1) / QUESTION_COUNT) * 100;
+    progressFill.style.width = `${progress}%`;
+    progressTrack.setAttribute("aria-valuenow", currentIndex + 1);
+
+    optionsEl.innerHTML = "";
+    question.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+        const key = document.createElement("span");
+        key.className = "option-key";
+        key.textContent = String.fromCharCode(65 + index);
+        const text = document.createElement("span");
+        text.className = "option-text";
+        text.textContent = option;
+        button.append(key, text);
+        button.addEventListener("click", () => selectAnswer(index));
+        optionsEl.appendChild(button);
     });
 
-    nextBtn.style.display = "none";
+    nextBtn.disabled = true;
+    nextBtn.querySelector("span").textContent = currentIndex === QUESTION_COUNT - 1 ? "Finish quiz" : "Next question";
+
+    timerId = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+        if (timeLeft <= 0) {
+            clearInterval(timerId);
+            revealAnswer(-1);
+        }
+    }, 1000);
 }
 
-function checkAnswer(selectedIndex) {
-    const correctIndex = questions[currentIndex].correct;
+function updateTimer() {
+    timerText.textContent = timeLeft;
+    timerEl.classList.toggle("warning", timeLeft <= 5);
+}
 
+function selectAnswer(selectedIndex) {
+    if (answered) return;
+    answered = true;
+    clearInterval(timerId);
+
+    const correctIndex = questions[currentIndex].correct;
     if (selectedIndex === correctIndex) {
         score++;
-        scoreEl.innerText = `✔ ${score}`;
-
-        optionButtons[selectedIndex].style.background = "green";
-        statusEl.innerText = "✅ Correct Answer!";
-        disableOptions();
-        nextBtn.style.display = "block";
-    } else {
-        optionButtons[selectedIndex].style.background = "red";
-        optionButtons[correctIndex].style.background = "green";
-        statusEl.innerText = "❌ Wrong Answer! Restarting Quiz...";
-
-        disableOptions();
-        setTimeout(startQuiz, 1500);
+        points += LEVEL_POINTS[selectedLevel] + (timeLeft * 2);
     }
+    revealAnswer(selectedIndex);
+}
+
+function revealAnswer(selectedIndex) {
+    answered = true;
+    clearInterval(timerId);
+    const correctIndex = questions[currentIndex].correct;
+
+    optionsEl.querySelectorAll(".option").forEach((button, index) => {
+        button.disabled = true;
+        if (index === correctIndex) button.classList.add("correct");
+        if (index === selectedIndex && selectedIndex !== correctIndex) button.classList.add("wrong");
+    });
+    nextBtn.disabled = false;
 }
 
 function nextQuestion() {
-    currentIndex++;
-    loadQuestion();
+    if (!answered) return;
+    if (currentIndex < QUESTION_COUNT - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        endQuiz();
+    }
 }
 
 function endQuiz() {
-    questionEl.innerText = "🎉 Quiz Completed!\nGreat job! Refresh to play again.";
-    document.querySelector(".options").style.display = "none";
-    nextBtn.style.display = "none";
-    statusEl.innerText = `Final Score: ${score}`;
+    clearInterval(timerId);
+    quizCard.hidden = true;
+    resultCard.hidden = false;
+    timerEl.hidden = true;
+
+    const accuracy = Math.round((score / QUESTION_COUNT) * 100);
+    const seconds = Math.floor((Date.now() - startTime) / 1000);
+    const minutes = Math.floor(seconds / 60);
+    const remainder = seconds % 60;
+
+    document.getElementById("finalScore").textContent = points;
+    document.getElementById("finalTotal").textContent = `${score}/${QUESTION_COUNT}`;
+    document.getElementById("accuracyStat").textContent = `${accuracy}%`;
+    document.getElementById("timeStat").textContent = `${minutes}:${String(remainder).padStart(2, "0")}`;
+
+    const title = document.getElementById("resultTitle");
+    const message = document.getElementById("resultMessage");
+    if (accuracy >= 80) {
+        title.textContent = "Outstanding!";
+        message.textContent = `You mastered the ${selectedLevel.toLowerLowerCase()} challenge.`;
+    } else if (accuracy >= 50) {
+        title.textContent = "Great effort!";
+        message.textContent = "A little more practice will take you to the top.";
+    } else {
+        title.textContent = "Keep learning!";
+        message.textContent = "Review the basics and try another level.";
+    }
 }
 
-/* ================================
-   Initialize Quiz (LAST LINE)
-================================ */
-startQuiz();
+function returnToStart() {
+    clearInterval(timerId);
+    quizCard.hidden = true;
+    resultCard.hidden = true;
+    startCard.hidden = false;
+    timerEl.hidden = true;
+}
+
+startBtn.addEventListener("click", startQuiz);
+nextBtn.addEventListener("click", nextQuestion);
+quitBtn.addEventListener("click", returnToStart);
+restartBtn.addEventListener("click", startQuiz);
+
+document.addEventListener("keydown", event => {
+    if (!quizCard.hidden) {
+        const keyIndex = ["a", "b", "c", "d"].indexOf(event.key.toLowerCase());
+        if (keyIndex >= 0 && !answered) selectAnswer(keyIndex);
+        if (event.key === "Enter" && !nextBtn.disabled) nextQuestion();
+    }
+});
+
+timerEl.hidden = true;
